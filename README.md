@@ -28,7 +28,7 @@
 * Tools: Visual Studio Code, Git, GitHub
 
 ## Project Structure
-
+```text
 Student_Task_Manager/
 │
 ├── app.py
@@ -43,6 +43,7 @@ Student_Task_Manager/
 │
 └── static/
     └── style.css
+```
 
 ## Installation and Setup
 
