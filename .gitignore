@@ -3,4 +3,5 @@ __pycache__/
 venv/
 .venv/
 student_tasks.db
+tasks.db
 .env
