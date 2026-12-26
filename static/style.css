@@ -1,0 +1,168 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    margin: 0;
+    padding: 30px;
+    color: #1e293b;
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    color: #2563eb;
+}
+
+header p {
+    color: #64748b;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat-card, .form-card, .task-card, .auth-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.stat-card h2 {
+    color: #2563eb;
+    font-size: 30px;
+}
+
+.form-card, .task-section {
+    margin-bottom: 25px;
+}
+
+form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+input, select {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    flex: 1;
+    min-width: 120px;
+}
+
+button, .edit-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+button:hover, .edit-btn:hover {
+    background: #1d4ed8;
+}
+
+.logout-btn, .delete-btn {
+    background: #dc2626;
+}
+
+.task-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin: 12px 0;
+}
+
+.task-details h3 {
+    margin-top: 0;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.actions form {
+    display: inline-flex;
+}
+
+.completed {
+    color: green;
+}
+
+.pending {
+    color: #d97706;
+}
+
+.filter-form {
+    margin-bottom: 20px;
+}
+
+.filter-form a {
+    align-self: center;
+    color: #2563eb;
+}
+
+.auth-card {
+    max-width: 420px;
+    margin: 70px auto;
+}
+
+.auth-card h1, .auth-card > p {
+    text-align: center;
+}
+
+.auth-card form {
+    flex-direction: column;
+}
+
+.auth-card input, .auth-card select,
+.auth-card button {
+    width: 100%;
+}
+
+.message {
+    color: #dc2626;
+}
+
+@media (max-width: 650px) {
+    body {
+        padding: 15px;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    header, .task-card {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .actions {
+        justify-content: flex-start;
+    }
+}

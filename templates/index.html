@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Task Manager</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+
+        <header>
+            <div>
+                <h1>Student Task Manager</h1>
+                <p>Welcome, {{ session['username'] }}!</p>
+            </div>
+
+            <form action="/logout" method="POST">
+                <button class="logout-btn">Logout</button>
+            </form>
+        </header>
+
+        <section class="dashboard">
+            <div class="stat-card">
+                <h3>Total Tasks</h3>
+                <h2>{{ stats['total'] or 0 }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Pending</h3>
+                <h2>{{ stats['pending'] or 0 }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Completed</h3>
+                <h2>{{ stats['completed'] or 0 }}</h2>
+            </div>
+        </section>
+
+        <section class="form-card">
+            <h2>Add New Task</h2>
+
+            <form action="/add" method="POST">
+                <input type="text" name="task"
+                       placeholder="Enter your task" required>
+
+                <select name="priority">
+                    <option value="High">High Priority</option>
+                    <option value="Medium" selected>Medium Priority</option>
+                    <option value="Low">Low Priority</option>
+                </select>
+
+                <input type="date" name="due_date">
+                <input
+                    type="number"
+                    name="daily_minutes"
+                    placeholder="Daily minutes"
+                    min="1"
+                    max="1440"
+                    value="30"
+                     required
+                >
+                <button type="submit">Add Task</button>
+            </form>
+        </section>
+
+        <section class="task-section">
+            <h2>My Tasks</h2>
+
+            <form action="/" method="GET" class="filter-form">
+                <input type="text" name="search"
+                       value="{{ search }}" placeholder="Search tasks">
+
+                <select name="status">
+                    <option value="all" {% if status == 'all' %}selected{% endif %}>All Tasks</option>
+                    <option value="pending" {% if status == 'pending' %}selected{% endif %}>Pending</option>
+                    <option value="completed" {% if status == 'completed' %}selected{% endif %}>Completed</option>
+                </select>
+
+                <button type="submit">Search / Filter</button>
+                <a href="/">Reset</a>
+            </form>
+
+            {% for task in tasks %}
+            <div class="task-card">
+
+                <div class="task-details">
+                    <h3>{{ task['task'] }}</h3>
+
+                    <p>Priority: <strong>{{ task['priority'] }}</strong></p>
+
+                    <p>Due Date: {{ task['due_date'] or 'Not set' }}</p>
+                    <p>
+                        Daily Time:
+                        {{ task['daily_minutes'] // 60 }} hour(s)
+                        {{ task['daily_minutes'] % 60 }} minute(s)
+                    </p>
+
+                    <p>
+                        Status:
+                        {% if task['completed'] == 1 %}
+                            <span class="completed">Completed</span>
+                        {% else %}
+                            <span class="pending">Pending</span>
+                        {% endif %}
+                    </p>
+                </div>
+
+                <div class="actions">
+                    <a class="edit-btn" href="/edit/{{ task['id'] }}">Edit</a>
+
+                    <form action="/complete/{{ task['id'] }}" method="POST">
+                        <button type="submit">
+                            {% if task['completed'] == 1 %}
+                                Undo
+                            {% else %}
+                                Complete
+                            {% endif %}
+                        </button>
+                    </form>
+
+                    <form action="/delete/{{ task['id'] }}" method="POST">
+                        <button class="delete-btn" type="submit">Delete</button>
+                    </form>
+                </div>
+
+            </div>
+            {% else %}
+                <p>No tasks found. Add your first task!</p>
+            {% endfor %}
+
+        </section>
+    </div>
+</body>
+</html>
