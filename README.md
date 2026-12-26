@@ -29,20 +29,18 @@
 
 ## Project Structure
 
-Student_Task_Manager/
-│
-├── app.py
-├── requirements.txt
-├── .gitignore
-│
-├── templates/
-│   ├── index.html
-│   ├── login.html
-│   ├── register.html
-│   └── edit.html
-│
-└── static/
-    └── style.css
+Student_Task_Manager
+
+app.py
+requirements.txt
+gitignore
+templates
+     index.html
+     login.html
+     register.html
+     edit.html
+static
+     style.css
 
 ## Installation and Setup
 
